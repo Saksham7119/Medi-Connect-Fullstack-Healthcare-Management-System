@@ -24,15 +24,14 @@ public class JwtUtil {
     }
 
     public String generateToken(Integer userId, String email, Integer userType) {
-
         return Jwts.builder()
-                .setSubject(email)                          // email goes in "sub" field
-                .claim("userId", userId)                    // our custom fields
+                .setSubject(email)
+                .claim("userId", userId)
                 .claim("email", email)
                 .claim("userType", userType)
-                .setIssuedAt(new Date())                    // when token was created
-                .setExpiration(new Date(System.currentTimeMillis() + expiration))  // when it expires
-                .signWith(getSigningKey(), SignatureAlgorithm.HS256)  // sign with our secret
+                .setIssuedAt(new Date())
+                .setExpiration(new Date(System.currentTimeMillis() + expiration))
+                .signWith(getSigningKey(), SignatureAlgorithm.HS256)
                 .compact();
     }
 
@@ -57,13 +56,11 @@ public class JwtUtil {
     }
 
     public boolean isTokenExpired(String token) {
-        Date expirationDate = getAllClaims(token).getExpiration();
-        return expirationDate.before(new Date());
+        return getAllClaims(token).getExpiration().before(new Date());
     }
 
     public boolean validateToken(String token, String email) {
         String tokenEmail = getEmailFromToken(token);
         return (tokenEmail.equals(email) && !isTokenExpired(token));
     }
-
 }
